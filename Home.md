@@ -48,3 +48,7 @@ AWS 提供 Role 以及 Policy（[IAM](https://docs.aws.amazon.com/zh_tw/IAM/late
 ### Infrastructure
 
 包含 IaC（Infrastructure as Code）、CloudFormation、[AWS Lambda](https://aws.amazon.com/tw/lambda/) 等技術。
+
+## 懶人包＋個人筆記
+
+- [AWS 基礎設施](https://github.com/ianchen0119/a-tour-of-aws/wiki/AWS-%E5%9F%BA%E7%A4%8E%E8%A8%AD%E6%96%BD)
