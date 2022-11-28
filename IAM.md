@@ -8,7 +8,7 @@ PBAC vs RBAC: Why Role Based Access Control is not Enough](https://blog.plainid.
 ## 個人筆記
 
 IAM 的核心可以分成兩大塊：1. IAM 實體 2. IAM Policy。
-IAM Policy 是實際描述存取權的物件（誰可以用 S3、誰不能用 S3），這些 Policy 會綁定至 IAM 實體上。當然，每個 IAM 實體通常會有多個 Policy（使用者不太可能只使用到單一個 AWS 資源）。
+IAM Policy 是實際描述存取權的物件（舉例來說：誰可以用 S3、誰不能用 S3），這些 Policy 會綁定至 IAM 實體上。當然，每個 IAM 實體通常會有多個 Policy（使用者不太可能只使用到單一個 AWS 資源）。
 
 ### IAM 實體
 
@@ -24,7 +24,7 @@ IAM Policy 也有三大類：
 - Customer-managed Policy
 - Inline Policy
 
-### Best Practice
+### Best Practice：給予帳號適當權限
 
 請不要使用 root user 操作 AWS，當你為組織建立 AWS 帳號後，第一件事情就是為自己建立一個 User Account，並且給予該帳號必備的存取權限。
 同時請記得：
@@ -32,3 +32,21 @@ IAM Policy 也有三大類：
 - 如果可以，請開啟 MFA
 
 > 相關文章可以參考 [AWS 服務和資源的帳戶權限掌控者 - Identify Access Management(IAM)](https://ithelp.ithome.com.tw/articles/10192076)
+
+### IAM 與 EC2
+
+- 如果你希望 Amazon EC2 可以執行某些特定動作，盡量使用 [Instance Profile](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2_instance-profiles.html) 傳遞指定的 IAM Role 到該 Amazon EC2 實體上。
+- 當 IAM role 被附加在 EC2 實體上，我們可以在 EC2 的 metadata 中觀察到相關資訊：
+```
+$ curl http://<EC2_IP>/latest/meta-data/iam/info
+```
+
+### IAM 與 S3
+- 透過設置 Bucket Policy 可以令 IAM user 和其他 AWS account（包含 cross-account 的情況）有訪問特定 S3 Bucket 的權限。
+
+### IAM 與 Database
+
+- 以 AWS DynamoDB 來說，我們可以透過設定 IAM policy 來決定誰有資格操作指定的 table。
+  - 這邊的操作可能是 put、update、delete 等行為。
+- 對 Amazon RDS 以及 Aurora 來說，管理者可以使用 IAM DB Authentication 來決定誰有權限存取資料庫的資源。
+
