@@ -13,9 +13,17 @@ IAM Policy 是實際描述存取權的物件（舉例來說：誰可以用 S3、
 ### IAM 實體
 
 IAM 實體有三大類：
-1. IAM USER
-2. IAM Group
-3. IAM Role
+
+1\. IAM USER
+
+2\. IAM Group
+
+3\. IAM Role
+
+我們可以為 AWS 資源建立 Role（角色），使該 AWS 資源有能力存取其他位於 AWS 的資源，比如說：我將一個後端服務部署至 AWS EC2 上運作，該服務運作時會定期地將日誌資訊備份到 AWS S3 Bucket 中，這時候我們就會需要為 EC2 建立一個有能力存取 S3 資源的角色。
+實際上，我們會先在 IAM 中定義好 Policy，接著再將 Policy 套用到 Role 上面：
+- 一個 Policy 可以套用在一個以上的 Role
+- 一個 Role 可以包含多個 Policy（准許使用 S3 的 Policy、准許使用 SQS 的 Policy）
 
 ### IAM Policy
 
