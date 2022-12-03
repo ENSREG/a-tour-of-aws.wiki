@@ -63,3 +63,14 @@ $ curl http://<EC2_IP>/latest/meta-data/iam/info
   - 這邊的操作可能是 put、update、delete 等行為。
 - 對 Amazon RDS 以及 Aurora 來說，管理者可以使用 IAM DB Authentication 來決定誰有權限存取資料庫的資源。
 
+### 範例：建立使用者
+當我們從 AWS IAM 建立新使用者，我們需要為它賦予合適的存取權限：
+
+![image](https://user-images.githubusercontent.com/42661015/205442538-6a46fd76-578c-4f7e-8d72-8464150eba44.png)
+
+一般來說，AWS 提供了三種方式：
+- 將使用者加入預先建立好的 IAM Group。
+- 從其他使用者（IAM User）複製權限。
+- 直接綁定現有的 Policy。
+
+
