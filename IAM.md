@@ -10,7 +10,7 @@ PBAC vs RBAC: Why Role Based Access Control is not Enough](https://blog.plainid.
 IAM 的核心可以分成兩大塊：1. IAM 實體 2. IAM Policy。
 IAM Policy 是實際描述存取權的物件（舉例來說：誰可以用 S3、誰不能用 S3），這些 Policy 會綁定至 IAM 實體上。當然，每個 IAM 實體通常會有多個 Policy（使用者不太可能只使用到單一個 AWS 資源）。
 
-### IAM 實體
+## IAM 實體
 
 IAM 實體有三大類：
 
@@ -30,14 +30,43 @@ IAM Group 讓 AWS 管理者可以一次性的定義多種不同的使用者群�
 - 一個 Policy 可以套用在一個以上的 Role
 - 一個 Role 可以包含多個 Policy（准許使用 S3 的 Policy、准許使用 SQS 的 Policy）
 
-### IAM Policy
+## IAM Policy
 
-IAM Policy 也有三大類：
+種類如下：
+- Identity-based Policies
+- Resource-based Policies
+- Permissions Boundaries 
+- AWS Organizations SCPs
+- S3 Access Control Lists (ACLs)
+- Session Policies
+
+其中 Identity-based Policies 可以再分成三類：
 - AWS-managed Policy：AWS 預設提供的 Policy。
 - Customer-managed Policy：使用者定義的 Policy。
 - Inline Policy：內嵌策略，我會在 **內嵌政策** 段落補充。
 
-### Best Practice：給予帳號適當權限
+### 範例：建立使用者
+當我們從 AWS IAM 建立新使用者，我們需要為它賦予合適的存取權限：
+
+![image](https://user-images.githubusercontent.com/42661015/205442538-6a46fd76-578c-4f7e-8d72-8464150eba44.png)
+
+一般來說，AWS 提供了三種方式：
+- 將使用者加入預先建立好的 IAM Group。
+- 從其他使用者（IAM User）複製權限。
+- 直接綁定現有的 Policy。
+
+### 內嵌政策
+![image](https://user-images.githubusercontent.com/42661015/205443104-30ddaba1-098d-4089-9db0-85c77ae14326.png)
+
+當我們在管理 IAM User/Group 時點選許可分頁，可以看到右上角的**新增內嵌政策**，它與一般的策略相比，有幾點不同：
+- 當政策依附的 IAM User/Group 被刪除，該政策也會被刪除。
+- 只能有一對一的關係，也就是說 Inline Policy 沒辦法附加在多個 IAM 實體上。
+  - 如果想要將該策略附加到多個 IAM 實體，可以考慮將該策略[轉換為客戶受管策略](https://docs.aws.amazon.com/zh_tw/IAM/latest/UserGuide/access_policies_managed-vs-inline.html#convert-inline-to-managed-policy)。
+
+
+## Best Practice
+
+### 給予帳號適當權限
 
 請不要使用 root user 操作 AWS，當你為組織建立 AWS 帳號後，第一件事情就是為自己建立一個 User Account，並且給予該帳號必備的存取權限。
 同時請記得：
@@ -62,21 +91,3 @@ $ curl http://<EC2_IP>/latest/meta-data/iam/info
 - 以 AWS DynamoDB 來說，我們可以透過設定 IAM policy 來決定誰有資格操作指定的 table。
   - 這邊的操作可能是 put、update、delete 等行為。
 - 對 Amazon RDS 以及 Aurora 來說，管理者可以使用 IAM DB Authentication 來決定誰有權限存取資料庫的資源。
-
-### 範例：建立使用者
-當我們從 AWS IAM 建立新使用者，我們需要為它賦予合適的存取權限：
-
-![image](https://user-images.githubusercontent.com/42661015/205442538-6a46fd76-578c-4f7e-8d72-8464150eba44.png)
-
-一般來說，AWS 提供了三種方式：
-- 將使用者加入預先建立好的 IAM Group。
-- 從其他使用者（IAM User）複製權限。
-- 直接綁定現有的 Policy。
-
-### 內嵌政策
-![image](https://user-images.githubusercontent.com/42661015/205443104-30ddaba1-098d-4089-9db0-85c77ae14326.png)
-
-當我們在管理 IAM User/Group 時點選許可分頁，可以看到右上角的**新增內嵌政策**，它與一般的策略相比，有幾點不同：
-- 當政策依附的 IAM User/Group 被刪除，該政策也會被刪除。
-- 只能有一對一的關係，也就是說 Inline Policy 沒辦法附加在多個 IAM 實體上。
-  - 如果想要將該策略附加到多個 IAM 實體，可以考慮將該策略[轉換為客戶受管策略](https://docs.aws.amazon.com/zh_tw/IAM/latest/UserGuide/access_policies_managed-vs-inline.html#convert-inline-to-managed-policy)。
