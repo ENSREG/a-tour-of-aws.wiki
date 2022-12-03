@@ -14,9 +14,14 @@ IAM Policy 是實際描述存取權的物件（舉例來說：誰可以用 S3、
 
 IAM 實體有三大類：
 
-1\. IAM USER
+1\. IAM User
+
+一個 IAM User 代表一個能夠與 AWS 服務互動的使用者（可能透過 AWS management web console、aws-cli、AWS APIs）。
 
 2\. IAM Group
+
+IAM Group 讓 AWS 管理者可以一次性的定義多種不同的使用者群組，並且將每個使用者各個分類：
+假設 A 公司有 DevOps Team、Accounting Team、RD Team 等部門，管理者希望每個部門只能存取他們需要的資源（避免錯誤操作或是保密），我們可以先在 IAM 中設立三個 IAM Group，並且將他們所需要的資源設定好（使用 Policy 定義並且附加到 Group），再把每個 IAM User 加入到相對應的 Group。
 
 3\. IAM Role
 
@@ -28,8 +33,8 @@ IAM 實體有三大類：
 ### IAM Policy
 
 IAM Policy 也有三大類：
-- AWS-managed Policy
-- Customer-managed Policy
+- AWS-managed Policy：AWS 預設提供的 Policy。
+- Customer-managed Policy：使用者定義的 Policy。
 - Inline Policy
 
 ### Best Practice：給予帳號適當權限
@@ -37,7 +42,7 @@ IAM Policy 也有三大類：
 請不要使用 root user 操作 AWS，當你為組織建立 AWS 帳號後，第一件事情就是為自己建立一個 User Account，並且給予該帳號必備的存取權限。
 同時請記得：
 - 妥善保管 Secret
-- 如果可以，請開啟 MFA
+- 如果可以，請務必開啟 MFA
 
 > 相關文章可以參考 [AWS 服務和資源的帳戶權限掌控者 - Identify Access Management(IAM)](https://ithelp.ithome.com.tw/articles/10192076)
 
