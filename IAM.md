@@ -35,7 +35,7 @@ IAM Group 讓 AWS 管理者可以一次性的定義多種不同的使用者群�
 IAM Policy 也有三大類：
 - AWS-managed Policy：AWS 預設提供的 Policy。
 - Customer-managed Policy：使用者定義的 Policy。
-- Inline Policy
+- Inline Policy：內嵌策略，我會在 **建立使用者** 段落補充。
 
 ### Best Practice：給予帳號適當權限
 
@@ -73,4 +73,10 @@ $ curl http://<EC2_IP>/latest/meta-data/iam/info
 - 從其他使用者（IAM User）複製權限。
 - 直接綁定現有的 Policy。
 
+### 內嵌政策
+![image](https://user-images.githubusercontent.com/42661015/205443104-30ddaba1-098d-4089-9db0-85c77ae14326.png)
 
+當我們在管理 IAM User/Group 時點選許可分頁，可以看到右上角的**新增內嵌政策**，它與一般的策略相比，有幾點不同：
+- 當政策依附的 IAM User/Group 被刪除，該政策也會被刪除。
+- 只能有一對一的關係，也就是說 Inline Policy 沒辦法附加在多個 IAM 實體上。
+  - 如果想要將該策略附加到多個 IAM 實體，可以考慮將該策略[轉換為客戶受管策略](https://docs.aws.amazon.com/zh_tw/IAM/latest/UserGuide/access_policies_managed-vs-inline.html#convert-inline-to-managed-policy)。
