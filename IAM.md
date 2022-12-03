@@ -35,7 +35,7 @@ IAM Group 讓 AWS 管理者可以一次性的定義多種不同的使用者群�
 IAM Policy 也有三大類：
 - AWS-managed Policy：AWS 預設提供的 Policy。
 - Customer-managed Policy：使用者定義的 Policy。
-- Inline Policy：內嵌策略，我會在 **建立使用者** 段落補充。
+- Inline Policy：內嵌策略，我會在 **內嵌政策** 段落補充。
 
 ### Best Practice：給予帳號適當權限
 
