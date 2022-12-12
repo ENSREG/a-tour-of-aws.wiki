@@ -1,21 +1,38 @@
 ## Amazon EC2 種類
 
 ```
-[Type[cpu]][Generation][Size]
-e.g. c3-large (Intel), t3a (AMD), m6g (Amazon)
+[Type][Generation][cpu][storage]-[Size]
+e.g. c3-large (Intel), t3a (AMD), m6g (Amazon Graviton2 CPU)
 ```
 
 ### Type
 - General Purpose (`Mac`, `T*`, `M*`, `A*`)
+  - T 系列為`[爆量效能執行個體](https://docs.aws.amazon.com/zh_tw/AWSEC2/latest/UserGuide/burstable-performance-instances.html)`
 - Compute Optimized (`C*`)
 - Memory Optimized (`R*`, `X*`, `Z*`, `U*`)
 - Storage Optimized (`I*`, `D*`, `H*`)
   針對 I/O 效能最佳化
 - Accelerated Computing (`P*`, `Inf*`, `G*`, `F*`)
 
+
 ### Generation
 
+### Storage
+- d (NVMe-based SSD)
+- n (enhanced networking capabilities)
 
 ### Size
 
+- nano
+- micro
+- small
+- medium
+- large
+- xlarge
+- 2xlarge
+- ...
 - metal
+
+
+## 參考
+- [Amazon EC2 執行個體類型](https://aws.amazon.com/tw/ec2/instance-types/)
