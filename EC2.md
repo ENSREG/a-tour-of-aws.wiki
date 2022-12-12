@@ -38,8 +38,18 @@ e.g. c3-large (Intel), t3a (AMD), m6g (Amazon Graviton2 CPU)
 
 ## 計價方式
 
+### 1. 隨需
+
+### 2. Spot 執行個體
+
+四分鐘初步認識 Savings Plans：[AWS 雲端小學堂 - Savings Plan](https://www.youtube.com/watch?v=5qaOLc0x9qw)
+
+### 3. Savings Plans
+
+### 4. 專用主機
+
 ## Best Practice
-- [AWS 活用術｜善用 EC2 靈活彈性的3個實例](https://www.ithome.com.tw/tech/88767)
+- [AWS 活用術｜善用 EC2 靈活彈性的 3 個實例](https://www.ithome.com.tw/tech/88767)
 
 ## 參考
 - [Amazon EC2 執行個體類型](https://aws.amazon.com/tw/ec2/instance-types/)
