@@ -7,3 +7,7 @@ AWS Machine Image（AMI）提供了一個方式，讓使用者可以快速的啟
 > 1. 一或多個 Amazon Elastic Block Store (Amazon EBS) 快照，或若為執行個體後端 AMI，則是執行個體之根磁碟區的範本 (例如作業系統、應用程式伺服器和應用程式)。
 > 2. 控制哪些 AWS 帳戶可使用 AMI 啟動執行個體的啟動許可。
 > 3. 區塊型設備映射，指定啟動執行個體時連接至該執行個體的磁碟區。
+
+此外，AMI 還有一些特性需要注意：
+- AMI 有區域性的限制
+- 假設位於 `us-east-1` 的 EC2 想要使用位於 `ap-northeast-1` 的 AMI，我們需要在 AWS console 複製一份 AMI 副本到目標區域中。
