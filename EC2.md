@@ -17,6 +17,8 @@ e.g. c3-large (Intel), t3a (AMD), m6g (Amazon Graviton2 CPU)
 
 ### Generation
 
+以數字表示，數字越大的越新。
+
 ### Storage
 - d (NVMe-based SSD)
 - n (enhanced networking capabilities)
