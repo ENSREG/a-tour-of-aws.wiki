@@ -36,5 +36,10 @@ e.g. c3-large (Intel), t3a (AMD), m6g (Amazon Graviton2 CPU)
 - metal
 
 
+## 計價方式
+
+## Best Practice
+- [AWS 活用術｜善用 EC2 靈活彈性的3個實例](https://www.ithome.com.tw/tech/88767)
+
 ## 參考
 - [Amazon EC2 執行個體類型](https://aws.amazon.com/tw/ec2/instance-types/)
