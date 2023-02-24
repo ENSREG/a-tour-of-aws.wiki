@@ -30,7 +30,7 @@ Security 會涉及到的層面更廣，下至惡意流量偵測、黑名單白�
 
 AWS 提供各式各樣的儲存服務：
 - [EBS](https://aws.amazon.com/tw/ebs/)（與 AWS EC2 配合使用的高效能儲存空間）
-- S3（可經由 REST、SOAP 或是 BitTorrent 將靜態檔案上傳至網路空間中）
+- [S3](https://github.com/ENSREG/a-tour-of-aws/wiki/S3)（可經由 REST、SOAP 或是 BitTorrent 將靜態檔案上傳至網路空間中）
   [AWS S3](https://aws.amazon.com/tw/s3/) 又可依據 Availability 與 Cost 細分成 S3、S3-IA、Glacier。
 - [AWS RDS](https://aws.amazon.com/tw/rds/)（關聯式資料庫）
 - [AWS DynamoDB](https://aws.amazon.com/tw/dynamodb/)（非關聯式資料庫）
